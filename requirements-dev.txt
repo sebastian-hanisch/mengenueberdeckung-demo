@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8.0
+ortools>=9.10   # nur fuer die Zweitpruefung der Optima (tools/mgu_make_tables.py --gegenprobe)
