@@ -139,6 +139,17 @@ Weiter unten: vier Experimente, **🚧 Wo die Annahmen enden** und der Expander 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ueberdeckung-gierig-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Gesucht ist eine möglichst billige Auswahl von **Standorten**, bei der jeder **Kunde** mindestens einmal erreicht wird. Die **gierige Regel** nimmt in jedem Schritt den Standort mit den kleinsten Kosten je neu erreichtem Kunden. Das muss nicht zum besten Plan führen. Wie weit man höchstens daneben liegt, lässt sich mit **Preisen** an den Kunden nachzählen: Kostet jeder Standort mindestens so viel wie die Preise seiner Kunden zusammen, dann kostet jeder vollständige Plan mindestens so viel wie alle Preise zusammen. Mit so einer Untergrenze sieht man, wie groß der Abstand höchstens ist, nicht wie groß er ist. Alle Aufgaben der Demo sind selbst erzeugt oder gebaut.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/ueberdeckung-gierig-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert gierig", expanded=True):
     st.markdown(
         """
@@ -530,6 +541,24 @@ Die LP-Bezugswerte sind Gleitkommazahlen. Die Messungen
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ueberdeckung-gierig-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Elemente (Kunden) und Mengen (Standorte) mit ganzzahligen Kosten. Gesucht ist die billigste Auswahl von Mengen, in der jedes Element mindestens einmal vorkommt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $S_j$, $c_j$ | Menge $j$ und ihre Kosten |
+| $x_j$ | 1, wenn Menge $j$ gewählt ist |
+| $R$ | noch offene Elemente |
+| $y_i$ | Preis des Elements $i$ |
+| $\alpha$ | größte Überzahlung einer Menge |
+| $H(d)$ | $1 + 1/2 + \dots + 1/d$ mit $d$ als Größe der größten Menge |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/ueberdeckung-gierig-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** Elemente $i = 1, \dots, m$, Mengen $S_j$ mit ganzzahligen Kosten $c_j \ge 1$. $a_{ij} = 1$, wenn Element $i$ in $S_j$ liegt.
