@@ -530,7 +530,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 
 **Grenzen:** Alle Instanzen sind selbst erzeugt (nicht die OR-Library); jede Familie ist nur in einer Größe gemessen (Steiner: vier Größen). Die
 Abstände gelten für diese Familien und den genannten Gleichstand, nicht für Mengenüberdeckung allgemein. Nahe an die Garantie H(d) heran kommt gierig hier nur
-in der gebauten H(n)-Falle. „Einzeln geteilt“ und „aufgefüllt“ sind eigene Fassungen; ob sie veröffentlicht sind, wurde nicht gesucht.
+in der gebauten H(n)-Falle. „Einzeln geteilt“ und „aufgefüllt“ sind eigene Fassungen; sie beanspruchen nicht, neu zu sein.
 
 **Bekannte Probleme und Unsicherheiten:** Die Optima sind mit HiGHS bestimmt; als zweiter Löser bewies CP-SAT im gespeicherten Lauf 238 der 244 Werte
 selbst (die Zahl kann je Lauf abweichen). Bei 6 Instanzen der Familie Zufall mit Einheitskosten sind sie dort **nur mit HiGHS bewiesen** (CP-SAT fand
@@ -602,8 +602,8 @@ Wegen $y'_i \ge y_i / \alpha$ ist die Schranke nie schlechter als mit $y / \alph
 $$y_i = \min_{j:\, i \in S_j} \frac{c_j}{|S_j|}.$$
 
 **Literatur** (Fundstellen; Zahlen und Instanzen dieser Demo sind selbst gerechnet bzw. gebaut): die Garantie gierig ≤ H(d) · LP steht in Williamson
-und Shmoys, *The Design of Approximation Algorithms*, Theorem 1.12; das Beispiel der H(n)-Falle in Vazirani, *Approximation Algorithms*, Beispiel 2.5;
-die Leiter in C. Chekuris Vorlesungsnotizen zur Überdeckung (CS 583), Abschnitt 2.2. In der Demo ist die H(n)-Falle mit ganzzahligen Kosten gebaut.
+und Shmoys, *The Design of Approximation Algorithms*, Theorem 1.12; ein Beispiel vom Aufbau der Leiter in C. Chekuris Vorlesungsnotizen zur
+Überdeckung (CS 583), Abschnitt 2.2 mit Abbildung 1. Die H(n)-Falle ist in der Demo mit ganzzahligen Kosten gebaut.
 """
     )
 

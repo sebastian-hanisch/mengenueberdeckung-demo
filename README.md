@@ -29,7 +29,7 @@ Fünf untere Schranken ohne LP-Löser:
 | einzeln + aufgefüllt (eigene Fassung) | danach der Reihe nach (Element-Index) jeden Preis anheben, bis eine Menge des Elements dicht ist |
 | Anteil ohne Lauf | je Element die kleinsten Kosten je Element unter seinen Mengen; braucht keinen gierigen Lauf |
 
-Ob die beiden eigenen Fassungen veröffentlicht sind, wurde nicht gesucht. Das Optimum kommt aus `scipy.optimize.milp` (HiGHS) mit `mip_rel_gap=0`; „bewiesen“ heißt Status 0, die Wahl deckt und ihr Wert passt zum Zielwert. Der LP-Wert steht in der Tabelle nur als Bezugszahl: So viel kann ein Satz zulässiger Preise höchstens ergeben. Wie man die besten Preise ausrechnet und daraus rundet, zeigt [die Schranke von unten](https://github.com/sebastian-hanisch/mengenueberdeckung-schranke-demo).
+Die beiden eigenen Fassungen beanspruchen nicht, neu zu sein. Das Optimum kommt aus `scipy.optimize.milp` (HiGHS) mit `mip_rel_gap=0`; „bewiesen“ heißt Status 0, die Wahl deckt und ihr Wert passt zum Zielwert. Der LP-Wert steht in der Tabelle nur als Bezugszahl: So viel kann ein Satz zulässiger Preise höchstens ergeben. Wie man die besten Preise ausrechnet und daraus rundet, zeigt [die Schranke von unten](https://github.com/sebastian-hanisch/mengenueberdeckung-schranke-demo).
 
 **Familien** (eigene Instanzen, **nicht** die OR-Library; Zufall nur über SplitMix64, Koordinaten und Kosten ganzzahlig; Test-Instanzen 0 bis 29, bei Steiner v = 9, 15, 27, 45):
 
@@ -146,7 +146,10 @@ Die eingefrorenen Optima stammen von HiGHS. `tools/mgu_make_tables.py --gegenpro
 
 ## Literatur
 
-Zahlen, Instanzen und Messungen dieser Demo sind selbst gerechnet bzw. gebaut. Fundstellen (nicht Gegenstand eines Tests): Garantie gierig ≤ H(d) · LP: Williamson und Shmoys, *The Design of Approximation Algorithms*, Theorem 1.12; H(n)-Beispiel: Vazirani, *Approximation Algorithms*, Beispiel 2.5 (hier mit ganzzahligen Kosten gebaut); Leiter: C. Chekuri, Vorlesungsnotizen zur Überdeckung (CS 583), Abschnitt 2.2.
+Zahlen, Instanzen und Messungen dieser Demo sind selbst gerechnet bzw. gebaut; die H(n)-Falle ist hier mit ganzzahligen Kosten gebaut. Fundstellen (von keinem Test geprüft):
+
+* D. P. Williamson und D. B. Shmoys, *The Design of Approximation Algorithms* ([elektronische Ausgabe von 2011](https://www.designofapproxalgs.com/)), Abschnitt 1.6: die Garantie gierig ≤ H(d) · LP ist Theorem 1.12.
+* C. Chekuri, [Vorlesungsnotizen zur Überdeckung (CS 583, 2018)](https://courses.grainger.illinois.edu/cs583/sp2018/Notes/covering.pdf), Abschnitt 2.2 und Abbildung 1: ein Beispiel vom Aufbau der Leiter (zwei Mengen genügen, gierig nimmt die Mengen mit 2, 4, …, 2^k Elementen).
 
 ## Rechenzeiten
 
